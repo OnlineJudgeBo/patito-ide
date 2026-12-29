@@ -18,7 +18,7 @@ npm run dev
 
 Abre <http://localhost:3000>. Con `NEXT_PUBLIC_BASE_PATH=/ide`, abre <http://localhost:3000/ide/>.
 
-Para ejecución real también deben estar levantados la API y `patito-lsp-server`.
+Para ejecución real también deben estar levantados la API y `patito-ide-lsp-server`.
 
 ## Dependencias
 
@@ -26,10 +26,10 @@ El IDE puede abrir la interfaz por sí solo, pero cada parte depende de otro ser
 
 | Función | Servicio |
 | --- | --- |
-| cargar el problema | `onlineJudgeAdmin-back` |
-| ejecutar y enviar | `onlineJudgeAdmin-back` y `core` |
-| autocompletado y diagnósticos | `patito-lsp-server` |
-| abrir el IDE desde la web | `patito-client-web` |
+| cargar el problema | [`onlinejudgebo-admin-api`](https://github.com/OnlineJudgeBo/onlinejudgebo-admin-api) |
+| ejecutar y enviar | [`onlinejudgebo-admin-api`](https://github.com/OnlineJudgeBo/onlinejudgebo-admin-api) y [`patito-sandbox-kernel`](https://github.com/OnlineJudgeBo/patito-sandbox-kernel) |
+| autocompletado y diagnósticos | [`patito-ide-lsp-server`](https://github.com/OnlineJudgeBo/patito-ide-lsp-server) |
+| abrir el IDE desde la web | [`patito-client-web`](https://github.com/OnlineJudgeBo/patito-client-web) |
 
 Para probar el flujo entero, desde la raíz del workspace:
 
@@ -57,7 +57,7 @@ LSP_SERVER_WS_BASE=ws://127.0.0.1:3001
 | `NEXT_PUBLIC_VIBE_IDE_CONTEXT_URL` | endpoint que carga el problema | navegador |
 | `NEXT_PUBLIC_LSP_*_WS` | rutas proxy de cada lenguaje | navegador |
 | `LSP_AUTH_TOKEN` | token privado entre el IDE y el LSP | servidor |
-| `LSP_SERVER_WS_BASE` | URL interna de `patito-lsp-server` | servidor |
+| `LSP_SERVER_WS_BASE` | URL interna de `patito-ide-lsp-server` | servidor |
 | `NEXT_PUBLIC_JUDGE_ADAPTER` | adaptador de API activo | navegador |
 | `NEXT_PUBLIC_JUDGE_RUN_ENABLED` | habilita ejecución con entrada | navegador |
 | `NEXT_PUBLIC_JUDGE_SUBMIT_ENABLED` | habilita envíos | navegador |
@@ -122,7 +122,7 @@ docker run --rm -p 3000:3000 --env-file .env.local patito-ide
 
 ## Correr contra tu propio juez
 
-`patito-ide` y `patito-lsp-server` no dependen del resto de este workspace — cada uno
+`patito-ide` y `patito-ide-lsp-server` no dependen del resto de este workspace — cada uno
 trae su propio `docker-compose.yml` autocontenido. Para apuntarlos a tu propia
 plataforma:
 
@@ -143,7 +143,7 @@ Qué editar:
   tokens de lanzamiento (un JWT HS256 estándar) con este mismo secreto. Ver
   [el contrato del token](docs/judge-api-contract.md#cómo-emitir-el-handoff-token)
   para los claims exactos. `docker compose` no arranca si esto queda sin definir.
-- **`LSP_AUTH_TOKEN`** — solo hace falta si también corres `patito-lsp-server` (ver su
+- **`LSP_AUTH_TOKEN`** — solo hace falta si también corres `patito-ide-lsp-server` (ver su
   propio README); ambos contenedores deben compartir el mismo valor. Autocompletado y
   diagnósticos son las únicas funciones que dependen de él — el IDE, ejecutar y enviar
   código funcionan sin él.
